@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Food Delivery System Pro</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:linear-gradient(90deg,#1e3c72,#2a5298);
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{padding:20px;}
+
+.card{
+background:white;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+}
+
+.hidden{display:none;}
+
+button{
+background:#ff5722;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+margin:3px;
+}
+
+button:hover{background:#e64a19;}
+
+input{
+padding:8px;
+width:100%;
+margin:5px 0;
+}
+
+.flex{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+img…
+[7:58 pm, 28/04/2026] Saimon1193: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> OnlineFood Delivery </title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(120deg,#f4f4f4,#e0eafc);
+}
+
+header{
+background:linear-gradient(90deg,#1e3c72,#2a5298);
+color:white;
+padding:20px;
+text-align:center;
+font-size:22px;
+}
+
+.container{padding:20px;}
+
+.card{
+background:white;
+padding:15px;
+margin:12px 0;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.02);
+}
+
+.hidden{display:none;}
+
+button{
+background:#ff5722;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#e64a19;
+transform:scale(1.05);
+}
+
+input{
+padding:8px;
+width:100%;
+margin:6px 0;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+.flex{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+img{
+width:80px;
+height:80px;
+border-radius:10px;
+}
+
+.star{color:gold;}
+
+.nav{
+display:flex;
+justify-content:space-between;
+background:#333;
+color:white;
+padding:10px;
+}
+
+/* TABLE CART */
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+padding:8px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+/* ORDER BOX */
+.orderBox{
+text-align:center;
+animation:fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.success{
+font-size:40px;
+color:green;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<header style="background:#ffffff; padding:20px 0; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+
+  <h1 style="font-size:36px; font-weight:700; margin:0; color:#1f2d3d; letter-spacing:1px;">
+    Online Food Delivery System
+  </h1>
+
+</header>
+</h1>
+
+<h2 style="text-align:center; font-weight:600; letter-spacing:1px; font-size:18px; color:#f9fbfc; margin-top:5px;">
+  FAST-FRESH-DELIVERED
+</h2>
+</header>
+
+<div class="nav hidden" id="nav">
+<span id="userInfo"></span>
+<button onclick="logout()">Logout</button>
+</div>
+
+<!-- HOME -->
+<div class="container" id="homePage">
+<div class="card">
+<h2>Welcome 👋</h2>
+<p>Order your favourite food anytime, anywhere!</p>
+<button onclick="goLogin()">Start Ordering</button>
+</div>
+</div>
+
+<!-- LOGIN -->
+<div class="container hidden" id="loginPage">
+<div class="card">
+<h2>Login</h2>
+<input id="loginUser" placeholder="Username">
+<input type="password" id="loginPass" placeholder="Password">
+<button onclick="login()">Login</button>
+<p style="color:blue;cursor:pointer" onclick="showRegister()">Create account</p>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div class="container hidden" id="registerPage">
+<div class="card">
+<h2>Register</h2>
+<input id="regUser" placeholder="Username">
+<input type="password" id="regPass" placeholder="Password">
+<button onclick="register()">Register</button>
+<p style="color:blue;cursor:pointer" onclick="showLogin()">Back</p>
+</div>
+</div>
+
+<!-- APP -->
+<div class="container hidden" id="appPage">
+
+<div class="card">
+<h3>Search Food 🔍</h3>
+<input id="search" onkeyup="renderMenu()" placeholder="Search food...">
+</div>
+
+<div id="menu"></div>
+
+<!-- CART -->
+<div class="card">
+<h3>Cart 🛒</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody id="cart"></tbody>
+</table>
+<h3>Total: <span id="total">0</span> BDT</h3>
+</div>
+
+<!-- ORDER -->
+<div class="card">
+<h3>Delivery Info 🚚</h3>
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone">
+<input id="address" placeholder="Address">
+<button onclick="placeOrder()">Place Order</button>
+</div>
+
+</div>
+
+<!-- CONFIRM PAGE -->
+<div class="container hidden" id="confirmPage">
+<div class="card orderBox">
+<div class="success">✔️</div>
+<h2>Order Confirmed!</h2>
+<p id="orderID"></p>
+<p id="orderDetails"></p>
+
+<button onclick="backToMenu()">⬅️ Back to Menu</button>
+</div>
+</div>
+
+<script>
+
+/* USERS */
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+/* NAV */
+function goLogin(){
+homePage.classList.add("hidden");
+loginPage.classList.remove("hidden");
+}
+
+function showRegister(){
+loginPage.classList.add("hidden");
+registerPage.classList.remove("hidden");
+}
+
+function showLogin(){
+registerPage.classList.add("hidden");
+loginPage.classList.remove("hidden");
+}
+
+function register(){
+users.push({
+username:regUser.value,
+password:regPass.value
+});
+localStorage.setItem("users",JSON.stringify(users));
+alert("Registered!");
+showLogin();
+}
+
+function login(){
+let user = users.find(u=>u.username==loginUser.value && u.password==loginPass.value);
+
+if(user){
+loginPage.classList.add("hidden");
+appPage.classList.remove("hidden");
+nav.classList.remove("hidden");
+userInfo.innerText="Welcome "+user.username;
+renderMenu();
+}
+else alert("Wrong login");
+}
+
+function logout(){location.reload();}
+
+/* FOOD */
+let foods=[
+{name:"Burger",price:150,img:"https://images.unsplash.com/photo-1550547660-d9450f859349",rating:4},
+{name:"Pizza",price:300,img:"https://images.unsplash.com/photo-1548365328-9f547fb0953c",rating:5},
+{name:"Chicken",price:200,img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092",rating:4},
+{name:"Sandwich",price:120,img:"https://images.unsplash.com/photo-1550507992-eb63ffee0847",rating:3},
+{name:"Pasta",price:250,img:"https://images.unsplash.com/photo-1525755662778-989d0524087e",rating:5}
+];
+
+let cart={};
+
+/* MENU */
+function renderMenu(){
+let s=search.value.toLowerCase();
+let menu=foods.filter(f=>f.name.toLowerCase().includes(s));
+
+let div=document.getElementById("menu");
+div.innerHTML="";
+
+menu.forEach(f=>{
+let d=document.createElement("div");
+d.className="card flex";
+
+d.innerHTML=`
+<div>
+<b>${f.name}</b> - ${f.price} BDT<br>
+<img src="${f.img}">
+<p>⭐ ${f.rating}</p>
+</div>
+
+<div>
+<button onclick="add('${f.name}',${f.price})">+</button>
+<button onclick="remove('${f.name}')">-</button>
+</div>
+`;
+
+div.appendChild(d);
+});
+
+renderCart();
+}
+
+/* CART */
+function add(n,p){
+if(!cart[n]) cart[n]={qty:0,price:p};
+cart[n].qty++;
+renderCart();
+}
+
+function remove(n){
+if(cart[n]){
+cart[n].qty--;
+if(cart[n].qty<=0) delete cart[n];
+}
+renderCart();
+}
+
+function renderCart(){
+let tbody=document.getElementById("cart");
+tbody.innerHTML="";
+let total=0;
+
+for(let i in cart){
+let item=cart[i];
+total+=item.qty*item.price;
+
+tbody.innerHTML+=`
+<tr>
+<td>${i}</td>
+<td>${item.qty}</td>
+<td>${item.qty*item.price}</td>
+</tr>
+`;
+}
+
+document.getElementById("total").innerText=total;
+}
+
+/* ORDER */
+function placeOrder(){
+
+if(Object.keys(cart).length==0){
+alert("Cart empty!");
+return;
+}
+
+let id="FD"+Math.floor(Math.random()*10000);
+
+orderID.innerHTML="Order ID: <b>"+id+"</b>";
+orderDetails.innerText=
+"Name: "+name.value+
+"\nPhone: "+phone.value+
+"\nAddress: "+address.value+
+"\nTotal: "+total.innerText+" BDT";
+
+appPage.classList.add("hidden");
+confirmPage.classList.remove("hidden");
+
+cart={};
+renderCart();
+}
+
+/* BACK */
+function backToMenu(){
+confirmPage.classList.add("hidden");
+appPage.classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
